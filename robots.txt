@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avigyani.com/tidy-kitchen-finds/sitemap.xml
