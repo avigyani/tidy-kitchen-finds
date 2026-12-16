@@ -5,7 +5,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-
 .hwrap{max-width:1200px;margin:0 auto;padding:18px 24px 14px;text-align:center}
 .brand{font-family:Georgia,'Times New Roman',serif;font-size:2rem;font-weight:700;letter-spacing:-.02em;color:#111;text-decoration:none}
 .brand em{font-style:italic;font-weight:400}
-.tagline{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#777;margin-top:2px}
+.tagline{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#595959;margin-top:2px}
 nav{border-top:1px solid #eee;margin-top:14px;padding-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px}
 nav a{color:#333;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 nav a:hover{color:#b23a2e}
@@ -18,7 +18,7 @@ h2{font-size:1.7rem;margin:2.4em 0 .7em;padding-top:1.1em;border-top:2px solid #
 .lede{font-size:1.25rem;line-height:1.55;color:#444;font-family:Georgia,serif}
 .disclosure{font-size:.85rem;color:#666;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;padding:12px 0;margin:24px 0}
 .hero{margin:28px 0}.hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.hero figcaption{font-size:.8rem;color:#888;padding-top:8px}
+.hero figcaption{font-size:.8rem;color:#595959;padding-top:8px}
 .catstrip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 8px}
 .catstrip a{border:1px solid #111;border-radius:999px;padding:8px 18px;text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .catstrip a:hover{background:#111;color:#fff}
@@ -40,7 +40,7 @@ a.card p{color:#555;margin:.4em 0}
 .look{font-size:.92rem;border-top:1px solid #eee;padding-top:12px}
 .btn{margin-top:auto;padding-top:16px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b23a2e}
 .btn:after{content:" →"}
-.crumb{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#888}.crumb a{color:#888;text-decoration:none}
+.crumb{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#595959}.crumb a{color:#595959;text-decoration:none}
 ul{padding-left:1.2em}li{margin:.5em 0}
 .faq h3{font-size:1.2rem;margin:1.6em 0 .3em}.faq p{color:#444;margin:0}
 .keep{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 28px}
