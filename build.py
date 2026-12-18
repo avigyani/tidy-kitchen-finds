@@ -226,6 +226,7 @@ h2{font-size:1.7rem;margin:2.4em 0 .7em;padding-top:1.1em;border-top:2px solid #
 .shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin:28px 0}
 a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #e5e5e5;padding:26px;transition:border-color .15s,box-shadow .15s;background:#fff}
 a.card:hover{border-color:#111;box-shadow:0 12px 32px rgba(0,0,0,.08)}
+a.card img{width:calc(100% + 52px);max-width:none;margin:-26px -26px 18px;aspect-ratio:4/3;object-fit:cover;display:block}
 a.card .num{font-family:Georgia,serif;font-style:italic;color:#b23a2e;font-size:1.1rem}
 a.card h3{font-size:1.45rem;margin:.35em 0 .4em}
 a.card p{color:#555;margin:.4em 0}
@@ -261,7 +262,7 @@ def page(slug,title,desc,body,schema,og_slug=None,og_alt=None):
 <meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(og_alt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{og_img}"><meta name="twitter:image:alt" content="{esc(og_alt)}">
-<style>{CSS}</style><script type="application/ld+json">{json.dumps(schema)}</script><link rel="preconnect" href="https://static.cloudflareinsights.com"><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b2821f9a88e46babf6dc936bd78f0c9"}'></script><!-- End Cloudflare Web Analytics --></head>
+<style>{CSS}</style><script type="application/ld+json">{json.dumps(schema)}</script><link rel="preconnect" href="https://static.cloudflareinsights.com"><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "2b2821f9a88e46babf6dc936bd78f0c9"}}'></script><!-- End Cloudflare Web Analytics --></head>
 <body><div class="topbar">Kitchen organization · Pantry storage · Small-space living</div><header><div class="hwrap"><a class="brand" href="./">Tidy Kitchen <em>Finds</em></a><div class="tagline">A calmer kitchen, one drawer at a time</div><nav>
 <a href="./">Home</a><a href="kitchen-organization-ideas.html">Organize</a><a href="pantry-organization-storage.html">Pantry</a><a href="small-kitchen-storage-solutions.html">Small Kitchen</a><a href="kitchen-gadgets-worth-having.html">Gadgets</a><a href="amazon-kitchen-finds.html">Shop</a><a href="about.html">About</a></nav></div></header>
 <main>{body}</main><footer><div class="fwrap"><a class="brand" href="./">Tidy Kitchen <em>Finds</em></a><nav><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a><a href="terms.html">Terms</a></nav><p>{DISC}</p>
@@ -275,6 +276,45 @@ FAVICON_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect w
 open(os.path.join(OUT,"favicon.svg"),"w").write(FAVICON_SVG)
 os.makedirs(os.path.join(OUT,"assets"),exist_ok=True)
 open(os.path.join(OUT,"assets/style.css"),"w").write(CSS)
+
+CARD_IMG={
+"Two-tier under-sink organiser":"two-tier-under-sink","Two-tier sliding under-sink rack":"two-tier-under-sink",
+"Clear airtight pantry containers":"clear-airtight-pantry-containers","Airtight clear container set":"clear-airtight-pantry-containers",
+"Adjustable drawer dividers":"adjustable-drawer-dividers",
+"Fridge bins with handles":"fridge-bins-handles","Clear fridge bins with handles":"fridge-bins-handles",
+"Vegetable chopper":"vegetable-chopper","Multi-blade vegetable chopper":"vegetable-chopper",
+"Lazy Susan turntables":"lazy-susan-turntable","Turntable for jars and sauces":"lazy-susan-turntable","Turntable for sauces and oils":"lazy-susan-turntable",
+"Portable cleaning caddy":"cleaning-caddy","Cleaning supply caddy":"cleaning-caddy",
+"Refillable spray bottles with labels":"refillable-spray-bottles","Microfibre cloth pack":"microfibre-cloths",
+"Sink caddy for sponge and brush":"sink-caddy","Small countertop trash bin":"countertop-trash-bin",
+"Refillable soap and lotion dispensers":"soap-dispensers","Countertop tray or riser station":"coffee-tray-station",
+"Mug rack or under-cabinet hooks":"mug-rack-hooks","Syrup and bottle organiser":"syrup-bottle-organiser",
+"Airtight coffee canister":"coffee-canister","Small knock box or grounds container":"knock-box",
+"Drawer organiser for pods and filters":"pod-drawer-organiser","Produce saver containers":"produce-saver-containers",
+"Stackable egg holder":"egg-holder","Freezer storage bins":"freezer-bins","Reusable freezer bags":"freezer-bags",
+"Clear closet shelf dividers":"closet-shelf-dividers","Entryway drop-zone baskets":"entryway-baskets",
+"Wall-mounted mop and broom holder":"mop-broom-holder","Divided laundry hamper":"laundry-hamper",
+"Cable management box":"cable-box","Linen closet baskets with labels":"linen-baskets",
+"Silicone stretch lids":"silicone-stretch-lids","Nesting measuring cups and spoons":"measuring-cups-spoons",
+"Y-peeler with a comfortable grip":"y-peeler","Digital kitchen scale":"kitchen-scale",
+"Jar opener with grip pads":"jar-opener","Stackable shelf risers":"stackable-shelf-risers",
+"Shelf risers for cans and jars":"stackable-shelf-risers","Clear storage bins with handles":"clear-storage-bins",
+"Stackable clear bins":"clear-storage-bins","Over-cabinet-door racks":"over-cabinet-door-racks",
+"Countertop utensil crock with divider":"utensil-crock","Pantry labels":"pantry-labels",
+"Can organizer rack":"can-organizer-rack","Basket bins for packets and snacks":"basket-bins-pantry",
+"Over-the-door pantry rack":"over-door-pantry-rack","Magnetic knife strip":"magnetic-knife-strip",
+"Magnetic spice jars for the fridge side":"magnetic-spice-jars","Folding dish rack":"folding-dish-rack",
+"Nesting mixing bowls and measuring sets":"nesting-mixing-bowls","Rolling slim cart":"rolling-slim-cart",
+"Pull-out basket drawer":"pull-out-basket-drawer","Cabinet-door towel bar":"cabinet-door-towel-bar",
+"Leak mat or tray":"leak-mat"}
+import base64 as _b64
+def card_img(name):
+    slug=CARD_IMG.get(name)
+    if not slug: return ""
+    p=os.path.join(OUT,"card-src",slug+".webp")
+    if not os.path.exists(p): return ""
+    uri="data:image/webp;base64,"+_b64.b64encode(open(p,"rb").read()).decode()
+    return f'<img loading="lazy" decoding="async" src="{uri}" alt="{esc(name)} in an organized kitchen" width="640" height="480">'
 # roundup pages
 for slug,title,desc,emoji,intro,products,tips,faq in PAGES:
     make_og(slug,title,slug+"-hero")
@@ -284,7 +324,7 @@ for slug,title,desc,emoji,intro,products,tips,faq in PAGES:
     for _i,(name,why,look) in enumerate(products,1):
         from urllib.parse import quote_plus as _qp
         _kw=name.lower().replace("organiser","organizer").replace("microfibre","microfiber")
-        body+=f'<a class="card" href="https://www.amazon.com/s?k={_qp(_kw)}&amp;tag=tidykitchen07-20" rel="sponsored nofollow noopener" target="_blank" aria-label="Check price on Amazon: {esc(name)}"><span class="num">No. {_i}</span><h3>{esc(name)}</h3><p>{esc(why)}</p><p class="look"><strong>What to look for:</strong> {esc(look)}</p><span class="btn">Check price on Amazon</span></a>'
+        body+=f'<a class="card" href="https://www.amazon.com/s?k={_qp(_kw)}&amp;tag=tidykitchen07-20" rel="sponsored nofollow noopener" target="_blank" aria-label="Check price on Amazon: {esc(name)}">{card_img(name)}<span class="num">No. {_i}</span><h3>{esc(name)}</h3><p>{esc(why)}</p><p class="look"><strong>What to look for:</strong> {esc(look)}</p><span class="btn">Check price on Amazon</span></a>'
     body+='</div><div class="narrow"><h2>Tips that make it stick</h2><ul>'+"".join(f"<li>{esc(t)}</li>" for t in tips)+"</ul>"
     body+='<h2>Frequently asked questions</h2><div class="faq">'+"".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q,a in faq)+"</div></div>"
     others=[p for p in PAGES if p[0]!=slug][:4]
@@ -322,7 +362,7 @@ for slug,title,desc,body in INFO:
     open(os.path.join(OUT,slug+".html"),"w").write(page(slug,title,desc,f'<div class="narrow">{body}</div>',sch,og_slug="index",og_alt="Organized kitchen with clear pantry jars and warm wooden shelves"))
 # sitemap robots llms
 urls=[BASE]+[BASE+p[0]+".html" for p in PAGES]+[BASE+i[0]+".html" for i in INFO]
-sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{u}</loc><lastmod>2026-12-16</lastmod></url>\n" for u in urls)+"</urlset>\n"
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{u}</loc><lastmod>2026-12-18</lastmod></url>\n" for u in urls)+"</urlset>\n"
 open(os.path.join(OUT,"sitemap.xml"),"w").write(sm)
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 llms="# Tidy Kitchen Finds\n\nKitchen organization and home storage guides for small spaces.\n\n## Guides\n"+"\n".join(f"- [{p[1]}]({BASE}{p[0]}.html): {p[2]}" for p in PAGES)+f"\n\n## About\n- [About]({BASE}about.html)\n- [Affiliate Disclosure]({BASE}affiliate-disclosure.html)\n\n{DISC}\n"
